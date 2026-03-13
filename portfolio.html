@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamza Ali | SQA Engineer Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0ea5e9;
+            --primary-dark: #0284c7;
+            --secondary: #8b5cf6;
+            --accent: #f59e0b;
+            --dark: #0f172a;
+            --darker: #020617;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --success: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 5% 4rem;
+            background: radial-gradient(circle at 20% 50%, rgba(14, 165, 233, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text .highlight {
+            background: linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text .subtitle {
+            font-size: 1.25rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text .description {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(14, 165, 233, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--light);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary);
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .code-window {
+            background: var(--dark);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .code-header {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot-red { background: #ef4444; }
+        .dot-yellow { background: #f59e0b; }
+        .dot-green { background: #10b981; }
+
+        .code-content {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .keyword { color: #c084fc; }
+        .function { color: #60a5fa; }
+        .string { color: #4ade80; }
+        .comment { color: var(--gray); }
+
+        /* Sections */
+        section {
+            padding: 6rem 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(14, 165, 233, 0.1);
+            color: var(--primary);
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        /* About */
+        .about {
+            background: var(--dark);
+        }
+
+        .about-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            line-height: 1.9;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .skill-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Services */
+        .services-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2.5rem;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(14, 165, 233, 0.1);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        /* Projects */
+        .projects {
+            background: var(--dark);
+        }
+
+        .projects-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--darker);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        .project-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .project-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-client {
+            color: var(--primary);
+            font-size: 0.875rem;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-description {
+            color: var(--gray);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .project-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tool-tag {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .project-stats {
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: var(--success);
+        }
+
+        /* Experience */
+        .timeline {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 1rem;
+            top: 2.5rem;
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.2);
+        }
+
+        .timeline-date {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .timeline-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-company {
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: var(--dark);
+        }
+
+        .testimonials-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2.5rem;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 6rem;
+            color: rgba(14, 165, 233, 0.1);
+            font-family: serif;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            color: #e2e8f0;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+        }
+
+        .rating {
+            color: var(--accent);
+            margin-top: 0.5rem;
+        }
+
+        /* Certifications */
+        .certs-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .cert-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+        }
+
+        .cert-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--success);
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        /* Contact */
+        .contact {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--darker) 100%);
+            text-align: center;
+        }
+
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--darker);
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            font-size: 1.25rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 968px) {
+            .hero-content,
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .timeline-item {
+                grid-template-columns: 1fr;
+                padding-left: 2rem;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Hamza Ali</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="subtitle">
+                    <i class="fas fa-check-circle"></i> Available for opportunities
+                </div>
+                <h1>SQA <span class="highlight">Manual & Automation</span> Engineer</h1>
+                <p class="description">
+                    Ensuring Software Excellence Through Manual & Automated Testing. Specializing in Web and Mobile automation using Java and C# with Selenium, Playwright, and Cypress.
+                </p>
+                <div class="cta-buttons">
+                    <a href="#projects" class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> View Projects
+                    </a>
+                    <a href="#contact" class="btn btn-secondary">
+                        <i class="fas fa-envelope"></i> Get In Touch
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">4+</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1000+</div>
+                        <div class="stat-label">Test Cases Created</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Bugs Identified</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="code-window">
+                    <div class="code-header">
+                        <div class="dot dot-red"></div>
+                        <div class="dot dot-yellow"></div>
+                        <div class="dot dot-green"></div>
+                    </div>
+                    <div class="code-content">
+                        <div><span class="keyword">class</span> <span class="function">QualityAssurance</span> {</div>
+                        <div>&nbsp;&nbsp;<span class="keyword">constructor</span>() {</div>
+                        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">this</span>.passion = <span class="string">"100%"</span>;</div>
+                        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">this</span>.tools = [<span class="string">"Selenium"</span>, <span class="string">"Playwright"</span>, <span class="string">"Cypress"</span>];</div>
+                        <div>&nbsp;&nbsp;}</div>
+                        <div>&nbsp;&nbsp;<span class="function">ensureQuality</span>() { <span class="keyword">return</span> <span class="string">"Bug Free"</span>; }</div>
+                        <div>}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="section-header">
+            <div class="section-tag">About Me</div>
+            <h2 class="section-title">Who I Am</h2>
+            <p class="section-subtitle">Passionate about delivering high-quality Software through rigorous Testing</p>
+        </div>
+        <div class="about-content">
+            <div class="about-text">
+                <p>I am a highly skilled Software Quality Assurance (SQA) Engineer with expertise in manual and automation testing, specializing in Web and Mobile automation using Java and C# with Selenium, Playwright and Cypress and BDD Cucumber framework.</p>
+                <p>With over 3+ years of experience, I have worked on diverse projects, implementing robust testing strategies to ensure the highest software quality standards. My expertise spans across Functional, Regression, API, Performance, Security, and Mobile Testing.</p>
+                <p>I ensure seamless automation and efficiency in web and mobile applications, making sure every release meets the highest quality benchmarks.</p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon"><i class="fas fa-robot"></i></div>
+                    <h3 class="skill-title">Automation Testing</h3>
+                    <p class="skill-desc">Selenium, Playwright, Cypress, Appium</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h3 class="skill-title">Mobile Testing</h3>
+                    <p class="skill-desc">iOS & Android, Cross-platform</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon"><i class="fas fa-plug"></i></div>
+                    <h3 class="skill-title">API Testing</h3>
+                    <p class="skill-desc">Postman, JMeter, REST APIs</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3 class="skill-title">Performance Testing</h3>
+                    <p class="skill-desc">Load & Stress Testing with JMeter</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="section-header">
+            <div class="section-tag">Services</div>
+            <h2 class="section-title">What I Do</h2>
+            <p class="section-subtitle">Comprehensive Testing Solutions for your Software Products</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-robot"></i></div>
+                <h3 class="service-title">Automation Testing</h3>
+                <ul class="service-list">
+                    <li>Selenium WebDriver</li>
+                    <li>Playwright Automation</li>
+                    <li>Cypress Framework</li>
+                    <li>Appium Mobile Testing</li>
+                    <li>BDD with Cucumber</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-hand-pointer"></i></div>
+                <h3 class="service-title">Manual Testing</h3>
+                <ul class="service-list">
+                    <li>UI/UX Testing</li>
+                    <li>Functional Testing</li>
+                    <li>Regression Testing</li>
+                    <li>Cross-browser Testing</li>
+                    <li>Usability Testing</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-plug"></i></div>
+                <h3 class="service-title">API & Performance</h3>
+                <ul class="service-list">
+                    <li>API Testing (Postman)</li>
+                    <li>Load Testing (JMeter)</li>
+                    <li>Security Testing (OWASP)</li>
+                    <li>Database Testing</li>
+                    <li>CI/CD Integration</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+                <h3 class="service-title">Mobile & Cross-Browser</h3>
+                <ul class="service-list">
+                    <li>iOS & Android Testing</li>
+                    <li>BrowserStack Integration</li>
+                    <li>Sauce Labs Testing</li>
+                    <li>Responsive Design Testing</li>
+                    <li>Device Compatibility</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3 class="service-title">Security & Management</h3>
+                <ul class="service-list">
+                    <li>OWASP Security Testing</li>
+                    <li>Test Management (Jira)</li>
+                    <li>TestRail Implementation</li>
+                    <li>Zapier Automation</li>
+                    <li>Defect Tracking</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-cogs"></i></div>
+                <h3 class="service-title">Framework Development</h3>
+                <ul class="service-list">
+                    <li>Custom Test Frameworks</li>
+                    <li>Page Object Model</li>
+                    <li>Data-Driven Testing</li>
+                    <li>CI/CD Pipeline Setup</li>
+                    <li>GitHub Actions</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="section-header">
+            <div class="section-tag">Portfolio</div>
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-subtitle">Real-World Testing Projects showcasing My expertise</p>
+        </div>
+        <div class="projects-grid">
+            <!-- Project 1 -->
+            <div class="project-card">
+                <div class="project-header">
+                    <div>
+                        <h3 class="project-title">MyDealerKPI</h3>
+                        <div class="project-client">Car Dealership Analytics</div>
+                    </div>
+                    <span style="background: rgba(14, 165, 233, 0.2); color: var(--primary); padding: 0.25rem 0.75rem; border-radius: 50px; font-size: 0.75rem;">Web App</span>
+                </div>
+                <div class="project-content">
+                    <p class="project-description">Comprehensive analytics dashboard for automotive dealership management offering real-time KPI monitoring for Sales, F&I, Service, Parts, and Financial analytics.</p>
+                    <div class="project-tools">
+                        <span class="tool-tag">Playwright</span>
+                        <span class="tool-tag">Cypress</span>
+                        <span class="tool-tag">Jira</span>
+                        <span class="tool-tag">GitHub Actions</span>
+                    </div>
+                    <div class="project-stats">
+                        <div><i class="fas fa-check-circle"></i> 150+ Automated Tests</div>
+                        <div><i class="fas fa-bug"></i> 500+ Defects Found</div>
+                        <div><i class="fas fa-percentage"></i> 85% Test Coverage</div>
+                        <div><i class="fas fa-chart-line"></i> 350% UX Improvement</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card">
+                <div class="project-header">
+                    <div>
+                        <h3 class="project-title">Flunnt</h3>
+                        <div class="project-client">AI Medical Documentation</div>
+                    </div>
+                    <span style="background: rgba(139, 92, 246, 0.2); color: var(--secondary); padding: 0.25rem 0.75rem; border-radius: 50px; font-size: 0.75rem;">Mobile & Web</span>
+                </div>
+                <div class="project-content">
+                    <p class="project-description">AI-driven medical documentation platform for doctors to record, transcribe, and summarize patient consultations with real-time sync across web and mobile.</p>
+                    <div class="project-tools">
+                        <span class="tool-tag">JMeter</span>
+                        <span class="tool-tag">Postman</span>
+                        <span class="tool-tag">Jira</span>
+                        <span class="tool-tag">Mobile Testing</span>
+                    </div>
+                    <div class="project-stats">
+                        <div><i class="fas fa-check-circle"></i> 200+ Test Cases</div>
+                        <div><i class="fas fa-bug"></i> 30+ Critical Bugs</div>
+                        <div><i class="fas fa-percentage"></i> 90% Coverage</div>
+                        <div><i class="fas fa-sync"></i> 40% Error Reduction</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-card">
+                <div class="project-header">
+                    <div>
+                        <h3 class="project-title">TruSygnal</h3>
+                        <div class="project-client">Logistics Platform</div>
+                    </div>
+                    <span style="background: rgba(245, 158, 11, 0.2); color: var(--accent); padding: 0.25rem 0.75rem; border-radius: 50px; font-size: 0.75rem;">Web Platform</span>
+                </div>
+                <div class="project-content">
+                    <p class="project-description">AI-powered freight-matching platform connecting shippers with asset-based carriers using real-time capacity and demand-based procurement.</p>
+                    <div class="project-tools">
+                        <span class="tool-tag">Selenium</span>
+                        <span class="tool-tag">Playwright</span>
+                        <span class="tool-tag">C#</span>
+                        <span class="tool-tag">JMeter</span>
+                    </div>
+                    <div class="project-stats">
+                        <div><i class="fas fa-check-circle"></i> 180+ Test Scripts</div>
+                        <div><i class="fas fa-bug"></i> 20+ Critical Bugs</div>
+                        <div><i class="fas fa-percentage"></i> 80% Coverage</div>
+                        <div><i class="fas fa-truck"></i> Real-time Testing</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 4 -->
+            <div class="project-card">
+                <div class="project-header">
+                    <div>
+                        <h3 class="project-title">SoulsHarbour</h3>
+                        <div class="project-client">Canadian NGO</div>
+                    </div>
+                    <span style="background: rgba(16, 185, 129, 0.2); color: var(--success); padding: 0.25rem 0.75rem; border-radius: 50px; font-size: 0.75rem;">Charity Website</span>
+                </div>
+                <div class="project-content">
+                    <p class="project-description">Non-profit charity platform facilitating donations, volunteer sign-ups, and awareness campaigns with rigorous manual testing across all devices.</p>
+                    <div class="project-tools">
+                        <span class="tool-tag">Excel</span>
+                        <span class="tool-tag">BrowserStack</span>
+                        <span class="tool-tag">Manual Testing</span>
+                    </div>
+                    <div class="project-stats">
+                        <div><i class="fas fa-check-circle"></i> 120+ Test Cases</div>
+                        <div><i class="fas fa-bug"></i> 15+ UI/UX Defects</div>
+                        <div><i class="fas fa-percentage"></i> 95% Coverage</div>
+                        <div><i class="fas fa-heart"></i> 20% Usability ↑</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 5 -->
+            <div class="project-card">
+                <div class="project-header">
+                    <div>
+                        <h3 class="project-title">Ray of Hope</h3>
+                        <div class="project-client">Canadian Charity</div>
+                    </div>
+                    <span style="background: rgba(16, 185, 129, 0.2); color: var(--success); padding: 0.25rem 0.75rem; border-radius: 50px; font-size: 0.75rem;">NGO Website</span>
+                </div>
+                <div class="project-content">
+                    <p class="project-description">Non-profit platform for fundraising and social support programs with secure donation processing and accessibility compliance testing.</p>
+                    <div class="project-tools">
+                        <span class="tool-tag">Excel</span>
+                        <span class="tool-tag">BrowserStack</span>
+                        <span class="tool-tag">Lighthouse</span>
+                    </div>
+                    <div class="project-stats">
+                        <div><i class="fas fa-check-circle"></i> 150+ Test Cases</div>
+                        <div><i class="fas fa-bug"></i> 20+ Usability Bugs</div>
+                        <div><i class="fas fa-percentage"></i> 90% Coverage</div>
+                        <div><i class="fas fa-universal-access"></i> 30% Accessibility ↑</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 6 -->
+            <div class="project-card">
+                <div class="project-header">
+                    <div>
+                        <h3 class="project-title">Kenosha Apartments</h3>
+                        <div class="project-client">USA Real Estate</div>
+                    </div>
+                    <span style="background: rgba(14, 165, 233, 0.2); color: var(--primary); padding: 0.25rem 0.75rem; border-radius: 50px; font-size: 0.75rem;">Rental Portal</span>
+                </div>
+                <div class="project-content">
+                    <p class="project-description">Dual-portal rental platform with Admin and Landlord portals for property management, tenant handling, and secure payment processing.</p>
+                    <div class="project-tools">
+                        <span class="tool-tag">Cypress</span>
+                        <span class="tool-tag">Bitrix</span>
+                        <span class="tool-tag">Selenium</span>
+                    </div>
+                    <div class="project-stats">
+                        <div><i class="fas fa-check-circle"></i> E2E Testing</div>
+                        <div><i class="fas fa-bug"></i> Cross-browser</div>
+                        <div><i class="fas fa-shield-alt"></i> Payment Security</div>
+                        <div><i class="fas fa-mobile-alt"></i> Responsive</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 7 -->
+            <div class="project-card">
+                <div class="project-header">
+                    <div>
+                        <h3 class="project-title">BankIslami Mobile</h3>
+                        <div class="project-client">Islamic Banking App</div>
+                    </div>
+                    <span style="background: rgba(245, 158, 11, 0.2); color: var(--accent); padding: 0.25rem 0.75rem; border-radius: 50px; font-size: 0.75rem;">Mobile Banking</span>
+                </div>
+                <div class="project-content">
+                    <p class="project-description">Secure mobile banking application for transactions, account management, and bill payments with comprehensive manual and automation testing.</p>
+                    <div class="project-tools">
+                        <span class="tool-tag">Selenium</span>
+                        <span class="tool-tag">Appium</span>
+                        <span class="tool-tag">Cucumber BDD</span>
+                        <span class="tool-tag">Java</span>
+                    </div>
+                    <div class="project-stats">
+                        <div><i class="fas fa-check-circle"></i> BDD Framework</div>
+                        <div><i class="fas fa-sync"></i> CI/CD Integration</div>
+                        <div><i class="fas fa-mobile"></i> Android & iOS</div>
+                        <div><i class="fas fa-shield-alt"></i> Security Testing</div>
+                    </div>
+                </div>
+            </div>
+			<!-- Project 8 -->
+            <div class="project-card">
+                <div class="project-header">
+                    <div>
+                        <h3 class="project-title">BankIslami CBS Azentio iMAL R14</h3>
+                        <div class="project-client">Core Banking System Application</div>
+                    </div>
+					<span style="background: rgba(16, 185, 129, 0.2); color: var(--success); padding: 0.25rem 0.75rem; border-radius: 50px; font-size: 0.75rem;">Web Platform</span>
+				</div>
+                <div class="project-content">
+                    <p class="project-description">Automated iMalR14 core banking Customer Module (CIF creation, account opening, payment transfers, cheque issuance) using Selenium Java with Cucumber BDD, integrated into GitHub actions CI/CD pipeline..</p>
+                    <div class="project-tools">
+                        <span class="tool-tag">Selenium</span>
+                        <span class="tool-tag">Java</span>
+                        <span class="tool-tag">POM</span>
+                        <span class="tool-tag">DDT</span>
+                    </div>
+                    <div class="project-stats">
+                        <div><i class="fas fa-check-circle"></i> POM Framework</div>
+                        <div><i class="fas fa-sync"></i> CI/CD Integration</div>
+                        <div><i class="fas fa-bug"></i> Cross-browser</div>
+                        <div><i class="fas fa-shield-alt"></i> Data Driven Testing</div>
+                    </div>
+                </div>
+            </div>
+			<!-- Project 9 -->
+            <div class="project-card">
+                <div class="project-header">
+                    <div>
+                        <h3 class="project-title">BankIslami Aik P2M</h3>
+                        <div class="project-client">Aik - Islamic Digital Banking Platform</div>
+                    </div>					
+					 <span style="background: rgba(139, 92, 246, 0.2); color: var(--secondary); padding: 0.25rem 0.75rem; border-radius: 50px; font-size: 0.75rem;">Mobile App</span>
+				</div>
+                <div class="project-content">
+                    <p class="project-description">Tested Aik - Pakistan's first riba-free digital banking platform with instant onboarding, QR payments, and secure transfers ensuring Shariah compliance.</p>
+                    <div class="project-tools">
+                        <span class="tool-tag">Manual Testing</span>
+                        <span class="tool-tag">Testcase</span>
+                        <span class="tool-tag">Bug Report</span>                     
+                    </div>
+                    <div class="project-stats">
+                        <div><i class="fas fa-check-circle"></i> Manual Testing Perfomed</div>
+                        <div><i class="fas fa-sync"></i> Mobile App Testing</div>
+                        <div><i class="fas fa-bug"></i> Cross-Device</div>                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="section-header">
+            <div class="section-tag">Career</div>
+            <h2 class="section-title">Professional Experience</h2>
+            <p class="section-subtitle">My journey in Software Quality Assurance</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">03/2025 – 03/2026</div>
+                <div class="timeline-content">
+                    <h3 class="timeline-title">SQA Automation Engineer</h3>
+                    <div class="timeline-company"><i class="fas fa-building"></i> BankIslami</div>
+                    <p>Leading automation initiatives for mobile banking applications using Selenium, Appium, and Cucumber BDD. Implemented CI/CD pipeline integration for automated deployment processes.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">06/2024 – 03/2025</div>
+                <div class="timeline-content">
+                    <h3 class="timeline-title">Jr. SQA Automation Engineer</h3>
+                    <div class="timeline-company"><i class="fas fa-building"></i> Progatix</div>
+                    <p>Developed automated test suites for web and mobile applications. Specialized in Playwright, Cypress, and cross-platform testing strategies.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">04/2022 – 05/2024</div>
+                <div class="timeline-content">
+                    <h3 class="timeline-title">IT Assistant/Media Coordinator</h3>
+                    <div class="timeline-company"><i class="fas fa-landmark"></i> FTO (Federal Tax Ombudsman)</div>
+                    <p>Managed IT operations and media coordination while implementing quality assurance processes for internal applications.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">06/2021 – 06/2022</div>
+                <div class="timeline-content">
+                    <h3 class="timeline-title">Jr. EDI Developer/Team Lead</h3>
+                    <div class="timeline-company"><i class="fas fa-code"></i> EDI Specialist</div>
+                    <p>Led EDI development team and implemented automated testing procedures for electronic data interchange systems.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="section-header">
+            <div class="section-tag">Testimonials</div>
+            <h2 class="section-title">What Clients Say</h2>
+            <p class="section-subtitle">Feedback from Upwork and LinkedIn recommendations</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-text">It was great working with Hamza again! Quality work, quick, excellent approach. Grateful for his partnership.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">U</div>
+                    <div class="author-info">
+                        <h4>Upwork Client</h4>
+                        <p>Website QA Testing Project</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            5.00 Rating
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">Excellent testing. Thank you! Great job. Completed before the deadline.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">E</div>
+                    <div class="author-info">
+                        <h4>Upwork Client</h4>
+                        <p>Eagle Website Testing</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            5.00 Rating
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">He is a talented guy, learns quickly and provides efficient solutions to problems and can be an asset to any organization.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">MS</div>
+                    <div class="author-info">
+                        <h4>Muhammad Salman</h4>
+                        <p>Senior SQA Engineer | LinkedIn</p>
+                        <div class="rating">
+                            <i class="fas fa-check-circle" style="color: var(--success);"></i> Verified Recommendation
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">Hamza is a talented testing expert with strong skills in manual and automation testing. He knows how to make complex processes simple and is always helpful. Highly recommended!</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">SZ</div>
+                    <div class="author-info">
+                        <h4>Sajida Zulfiqar</h4>
+                        <p>PPC Strategist | LinkedIn</p>
+                        <div class="rating">
+                            <i class="fas fa-check-circle" style="color: var(--success);"></i> Verified Recommendation
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section>
+        <div class="section-header">
+            <div class="section-tag">Credentials</div>
+            <h2 class="section-title">Certifications</h2>
+            <p class="section-subtitle">Continuous Learning and Professional Development</p>
+        </div>
+        <div class="certs-grid">
+            <div class="cert-card">
+                <div class="cert-icon"><i class="fas fa-code"></i></div>
+                <div class="cert-content">
+                    <h4>Java Programming</h4>
+                    <p>Aptech | HTML, CSS, Java | Nov 2018</p>
+                </div>
+            </div>
+            <div class="cert-card">
+                <div class="cert-icon"><i class="fas fa-search"></i></div>
+                <div class="cert-content">
+                    <h4>SEO & WordPress Internship</h4>
+                    <p>Salsolution | SEO, Design, Development | Aug 2019</p>
+                </div>
+            </div>
+            <div class="cert-card">
+                <div class="cert-icon"><i class="fas fa-vial"></i></div>
+                <div class="cert-content">
+                    <h4>QA Fundamentals</h4>
+                    <p>10Pearls University | SQA Fundamentals, Manual Testing | July 2023</p>
+                </div>
+            </div>
+            <div class="cert-card">
+                <div class="cert-icon"><i class="fas fa-robot"></i></div>
+                <div class="cert-content">
+                    <h4>Cypress Automation Framework</h4>
+                    <p>Udemy | JavaScript, Automation | July 2023</p>
+                </div>
+            </div>
+            <div class="cert-card">
+                <div class="cert-icon"><i class="fas fa-tachometer-alt"></i></div>
+                <div class="cert-content">
+                    <h4>API Testing & JMeter</h4>
+                    <p>10Pearls University | Performance, Load Testing | July 2023</p>
+                </div>
+            </div>
+            <div class="cert-card">
+                <div class="cert-icon"><i class="fas fa-project-diagram"></i></div>
+                <div class="cert-content">
+                    <h4>Project Management</h4>
+                    <p>Google Certification | Oct 2023</p>
+                </div>
+            </div>
+            <div class="cert-card">
+                <div class="cert-icon"><i class="fas fa-award"></i></div>
+                <div class="cert-content">
+                    <h4>SQA Bootcamp</h4>
+                    <p>TESTTECH Labs | Dec 2023 - March 2024</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="contact-content">
+            <div class="section-tag">Get In Touch</div>
+            <h2 class="section-title" style="font-size: 3rem;">Let's Work Together</h2>
+            <p class="contact-text">Ready to ensure the quality of your software? I'm available for freelance projects, full-time positions, and consulting opportunities.</p>
+            <div class="contact-buttons">
+                <a href="mailto:hamzaali528@gmail.com" class="btn btn-primary" style="padding: 1.25rem 2.5rem; font-size: 1.1rem;">
+                    <i class="fas fa-envelope"></i> Send Email
+                </a>
+                <a href="https://drive.google.com/file/d/1lR6-xSsr32WSWptrfC_97VEkI0XbrYJm/view?usp=sharing" class="btn btn-secondary" style="padding: 1.25rem 2.5rem; font-size: 1.1rem;">
+                    <i class="fas fa-download"></i> Download CV
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/hamzaali-sqae/"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://github.com/H-Ali27"><i class="fab fa-github"></i></a>
+            <a href="https://www.upwork.com/freelancers/~016bdb3fb15e91ee13" 
+   style="width: 50px; height: 50px; background: #02021F; color: white; border-radius: 50%; 
+          display: flex; align-items: center; justify-content: center; font-weight: 800; 
+          font-size: 0.9rem; text-decoration: none; font-family: 'Inter', sans-serif;
+          transition: all 0.3s ease; border: 1px solid #646473;" 
+   onmouseover="this.style.background='transparent'; this.style.color='#6fda44'; this.style.transform='translateY(-5px)'" 
+   onmouseout="this.style.background='#010112'; this.style.color='white'; this.style.transform='translateY(0)'">
+    Up
+</a>
+            <a href="mailto:hamzaali528@gmail.com"><i class="fas fa-envelope"></i></a>
+        </div>
+        <p style="color: var(--gray);">&copy; 2025 Hamza Ali. All rights reserved. | SQA Engineer Portfolio</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(2, 6, 23, 0.95)';
+            } else {
+                nav.style.background = 'rgba(15, 23, 42, 0.9)';
+            }
+        });
+
+        // Animate stats counter
+        const animateValue = (obj, start, end, duration) => {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = Math.floor(progress * (end - start) + start) + (end > 100 ? '+' : '');
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        };
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    
+                    // Animate stat numbers
+                    if (entry.target.classList.contains('stat-item')) {
+                        const numberEl = entry.target.querySelector('.stat-number');
+                        const finalValue = parseInt(numberEl.innerText);
+                        animateValue(numberEl, 0, finalValue, 2000);
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements
+        document.querySelectorAll('.service-card, .project-card, .testimonial-card, .timeline-item, .stat-item').forEach((el) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
